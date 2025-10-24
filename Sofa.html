@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sofa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 50px;
+      background: linear-gradient(135deg, #ef9ebc, #a4c0f8, #80e7de);
+      min-height: 100vh;
+    }
+
+    .subcategory-section h1 {
+      text-align: center;
+      margin-bottom: 50px;
+      color: #333;
+    }
+
+    .product-gallery {
+      display: flex;
+      gap: 100px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .product {
+      border-radius: 30px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      width: 260px;
+      border: 2px solid #5050e4;
+      background: #fff;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .product:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .product img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    .product-name {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 10px 0 5px;
+    }
+
+    .product-description {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .product-price {
+      font-size: 15px;
+      font-weight: bold;
+      color: #c62c39;
+      margin-top: 5px;
+    }
+
+    .product-price .old {
+      text-decoration: line-through;
+      color: #777;
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    .product-price .discount {
+      color: #008000;
+      font-size: 14px;
+      font-weight: bold;
+      margin-left: 8px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-around;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    button {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .cart-btn {
+      background-color: aqua;
+      color: black;
+      border: 2px solid #0d0d0d;
+    }
+
+    .cart-btn:hover {
+      background-color: #30de19;
+    }
+
+    .buy-btn {
+      background-color: rgb(243, 68, 97);
+      color: black;
+      border: 2px solid #0d0d0d;
+    }
+
+    .buy-btn:hover {
+      background-color: red;
+    }
+  </style>
+</head>
+<body>
+<div class="subcategory-section">
+  <h1>Sofas</h1>
+  <div class="product-gallery">
+
+    <div class="product">
+      <img src="leathersofa.avif" alt="Leather Sofa">
+      <div class="product-name">Leather Sofa</div>
+      <div class="product-description">
+        Premium leather finish with durable comfort design.
+      </div>
+      <div class="product-price">
+        ₹45,000 <span class="old">₹52,000</span> <span class="discount">13% off</span>
+      </div>
+      <div class="buttons">
+        <button class="cart-btn" onclick="addToCart('Leather Sofa', 45000)">Add to cart</button>
+        <button class="buy-btn" onclick="buyNow('Leather Sofa', 45000)">Buy Now</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="Fabric recliner sofa.jpg" alt="Fabric Recliner Sofa">
+      <div class="product-name">Fabric Recliner Sofa</div>
+      <div class="product-description">
+        Soft fabric with reclining comfort for relaxation.
+      </div>
+      <div class="product-price">
+        ₹32,000 <span class="old">₹38,000</span> <span class="discount">16% off</span>
+      </div>
+      <div class="buttons">
+        <button class="cart-btn" onclick="addToCart('Fabric Recliner Sofa', 32000)">Add to cart</button>
+        <button class="buy-btn" onclick="buyNow('Fabric Recliner Sofa', 32000)">Buy Now</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ✅ Add to Cart Function
+  function addToCart(productName, productPrice) {
+    let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+    cartItems.push({ name: productName, price: productPrice });
+    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+    alert(productName + " added to cart!");
+  }
+
+  // ✅ Buy Now Function
+  function buyNow(productName, productPrice) {
+    // Store the product as the "current purchase"
+    localStorage.setItem('currentBuy', JSON.stringify({ name: productName, price: productPrice }));
+
+    // Optional: redirect to checkout page (example)
+    // window.location.href = "checkout.html";
+
+    alert("You are buying " + productName + " for ₹" + productPrice);
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Place Your Order 💖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #b2fefa, #0ed2f7);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .order-container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      width: 400px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+      color: #e91e63;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      background: #e91e63;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #c2185b;
+    }
+    .order-summary {
+      margin-top: 20px;
+      border-top: 1px solid #ccc;
+      padding-top: 10px;
+    }
+    .order-summary div {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="order-container">
+    <h2>Place Your Order 💗</h2>
+
+    <form id="orderForm">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required>
+
+      <label for="address">Address</label>
+      <textarea id="address" rows="3" required></textarea>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" pattern="[0-9]{10}" maxlength="10" required>
+
+      <label for="payment">Payment Method</label>
+      <select id="payment" required>
+        <option value="">Select</option>
+        <option value="COD">Cash on Delivery</option>
+        <option value="Card">Credit/Debit Card</option>
+        <option value="UPI">UPI / Net Banking</option>
+      </select>
+
+      <div class="order-summary" id="orderSummary"></div>
+
+      <button type="submit">Confirm Order</button>
+    </form>
+  </div>
+
+  <script>
+    const orderItems = JSON.parse(localStorage.getItem("orderItems")) || [];
+    const orderSummaryDiv = document.getElementById("orderSummary");
+
+    if (orderItems.length === 0) {
+      orderSummaryDiv.innerHTML = "<p>No items to order.</p>";
+    } else {
+      let total = 0;
+      orderItems.forEach(item => total += item.price);
+      orderSummaryDiv.innerHTML = `
+        <h4>🛍 Your Order Summary:</h4>
+        ${orderItems.map(i => `<div><span>${i.name}</span><span>₹${i.price}</span></div>`).join("")}
+        <div><strong>Total:</strong> <strong>₹${total}</strong></div>
+      `;
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const payment = document.getElementById("payment").value;
+
+      if (!name || !address || !phone || !payment) {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      alert(` Order Confirmed!\n\nThank you ${name}!\nYour order of ${orderItems.length} item(s) will be delivered soon.`);
+
+      // Clear cart and order data
+      localStorage.removeItem("cartItems");
+      localStorage.removeItem("orderItems");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Beds</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 70px;
+      background: linear-gradient(135deg, #e45f90, #7198e8, #f49898);
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    .subcategory-section h1 {
+      font-size: 32px;
+      color: #333;
+      margin-bottom: 40px;
+    }
+
+    .product-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 150px 200px; /* column-gap row-gap */
+    }
+
+    .product {
+      border-radius: 30px;
+      padding: 30px;
+      width: 280px;
+      background: #fff;
+      border: 2px solid #e3468f;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+    }
+
+    .product:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .product img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin-bottom: 15px;
+    }
+
+    .product-name {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 10px 0 8px;
+    }
+
+    .product-description {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .product-price {
+      font-size: 17px;
+      font-weight: bold;
+      color: #d41e1e;
+    }
+
+    .product-price .old {
+      text-decoration: line-through;
+      color: #777;
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    .product-price .discount {
+      color: green;
+      font-weight: bold;
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-around;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .cart-btn {
+      background-color: aqua;
+      color: black;
+      border: 2px solid #0d0d0d;
+    }
+
+    .cart-btn:hover {
+      background-color: #30de19;
+    }
+
+    .buy-btn {
+      background-color: rgb(243, 68, 97);
+      color:black;
+      border: 2px solid #0d0d0d;
+    }
+
+    .buy-btn:hover {
+      background-color: red;
+    }
+  </style>
+</head>
+<body>
+
+<div class="subcategory-section">
+  <h1>Beds</h1>
+  <div class="product-gallery">
+
+    <!-- King Size Wooden Bed -->
+    <div class="product">
+      <img src="king size bed.jpg" alt="King Size Wooden Bed">
+      <div class="product-name">King Size Wooden Bed</div>
+      <div class="product-description">
+        Elegant king size wooden bed with durable design and modern finish.
+      </div>
+      <div class="product-price">
+        ₹55,000 <span class="old">₹65,000</span> <span class="discount">15% off</span>
+      </div>
+      <div class="buttons">
+        <button class="cart-btn" onclick="addToCart('King Size Wooden Bed', 55000)">Add to cart</button>
+        <button class="buy-btn" onclick="buyNow('King Size Wooden Bed', 55000)">Buy Now</button>
+      </div>
+    </div>
+
+    <!-- Metal Queen Bed -->
+    <div class="product">
+      <img src="Metal queen bed.avif" alt="Metal Queen Bed">
+      <div class="product-name">Metal Queen Bed</div>
+      <div class="product-description">
+        Luxurious queen-size bed crafted with a sleek metal frame for timeless elegance.
+      </div>
+      <div class="product-price">
+        ₹28,000 <span class="old">₹35,000</span> <span class="discount">20% off</span>
+      </div>
+      <div class="buttons">
+        <button class="cart-btn" onclick="addToCart('Metal Queen Bed', 28000)">Add to cart</button>
+        <button class="buy-btn" onclick="buyNow('Metal Queen Bed', 28000)">Buy Now</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ✅ Add to Cart Function
+  function addToCart(productName, productPrice) {
+    let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+    cartItems.push({ name: productName, price: productPrice });
+    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+    alert(productName + " added to cart!");
+  }
+
+  // ✅ Buy Now Function
+  function buyNow(productName, productPrice) {
+    localStorage.setItem('currentBuy', JSON.stringify({ name: productName, price: productPrice }));
+    alert("You are buying " + productName + " for ₹" + productPrice);
+    // window.location.href = "checkout.html"; // Uncomment if checkout page exists
+  }
+</script>
+
+</body>
+</html>

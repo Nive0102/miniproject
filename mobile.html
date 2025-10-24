@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mobiles</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #eca0bc, #91b1f3, #6ef3e8);
+      margin: 0;
+      padding: 40px;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    .subcategory-section h1 {
+      font-size: 32px;
+      color: #333;
+      margin-bottom: 40px;
+    }
+
+    .product-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 100px;
+    }
+
+    .product {
+      border-radius: 25px;
+      padding: 25px;
+      background: #fff;
+      width: 260px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 2px solid #7fd1e8;
+      text-align: center;
+    }
+
+    .product:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .product img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    .product-name {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 10px 0 8px;
+    }
+
+    .product-description {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .product-price {
+      font-size: 17px;
+      font-weight: bold;
+      color: #d52d32;
+    }
+
+    .product-price .old {
+      text-decoration: line-through;
+      color: #777;
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    .product-price .discount {
+      color: green;
+      font-weight: bold;
+      margin-left: 8px;
+      font-size: 14px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 12px;
+      gap: 10px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .cart-btn {
+      background-color: aqua;
+      color: black;
+      border: 2px solid #0d0d0d;
+    }
+
+    .cart-btn:hover {
+      background-color: #30de19;
+    }
+
+    .buy-btn {
+      background-color: rgb(243, 68, 97);
+      color: black;
+      border: 2px solid #0d0d0d;
+    }
+
+    .buy-btn:hover {
+      background-color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="subcategory-section">
+    <h1>Mobiles</h1>
+    <div class="product-gallery">
+
+      <!-- iPhone 14 Pro -->
+      <div class="product">
+        <img src="i phone.webp" alt="iPhone 14 Pro">
+        <div class="product-name">iPhone 14 Pro</div>
+        <div class="product-description">
+          Sleek premium design with Dynamic Island innovation. Smooth Super Retina XDR display with ProMotion.
+        </div>
+        <div class="product-price">
+          ₹1,29,900 <span class="old">₹1,49,900</span> <span class="discount">13% off</span>
+        </div>
+        <div class="buttons">
+          <button class="cart-btn" onclick="addToCart('iPhone 14 Pro', 129900)">Add to cart</button>
+          <button class="buy-btn" onclick="buyNow('iPhone 14 Pro', 129900)">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- Samsung Galaxy S23 -->
+      <div class="product">
+        <img src="samsung.avif" alt="Samsung Galaxy S23">
+        <div class="product-name">Samsung Galaxy S23</div>
+        <div class="product-description">
+          Sleek design, pro-grade camera, blazing-fast performance, and all-day battery life.
+        </div>
+        <div class="product-price">
+          ₹79,999 <span class="old">₹92,000</span> <span class="discount">13% off</span>
+        </div>
+        <div class="buttons">
+          <button class="cart-btn" onclick="addToCart('Samsung Galaxy S23', 79999)">Add to cart</button>
+          <button class="buy-btn" onclick="buyNow('Samsung Galaxy S23', 79999)">Buy Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // ✅ Add to Cart Function
+    function addToCart(productName, productPrice) {
+      let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+      cartItems.push({ name: productName, price: productPrice });
+      localStorage.setItem('cartItems', JSON.stringify(cartItems));
+      alert(productName + " added to cart!");
+    }
+
+    // ✅ Buy Now Function
+    function buyNow(productName, productPrice) {
+      localStorage.setItem('currentBuy', JSON.stringify({ name: productName, price: productPrice }));
+      alert("You are buying " + productName + " for ₹" + productPrice);
+      // window.location.href = "checkout.html"; // Uncomment if checkout page added
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Children's Books</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 70px;
+      background: linear-gradient(135deg, #e1789e, #7da2eb, #46ebdd);
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    .subcategory-section h1 {
+      font-size: 32px;
+      color: #333;
+      margin-bottom: 40px;
+    }
+
+    .product-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 150px 200px;
+    }
+
+    .product {
+      border-radius: 30px;
+      padding: 30px;
+      width: 260px;
+      background: #fff;
+      border: 2px solid #7fd1e8;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+    }
+
+    .product:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .product img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    .product-name {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 10px 0 5px;
+      color: #222;
+    }
+
+    .product-description {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .product-price {
+      font-size: 15px;
+      font-weight: bold;
+      color: #e23030;
+    }
+
+    .product-price .old {
+      text-decoration: line-through;
+      color: #777;
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    .product-price .discount {
+      color: green;
+      font-weight: bold;
+      margin-left: 8px;
+      font-size: 14px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-around;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .cart-btn {
+      background-color: aqua;
+      color: black;
+      border: 2px solid #0d0d0d;
+    }
+
+    .cart-btn:hover {
+      background-color: #30de19;
+    }
+
+    .buy-btn {
+      background-color: rgb(243, 68, 97);
+      color:black;
+      border: 2px solid #0d0d0d;
+    }
+
+    .buy-btn:hover {
+      background-color: red;
+    }
+  </style>
+</head>
+<body>
+
+<div class="subcategory-section">
+  <h1>Children's Books</h1>
+  <div class="product-gallery">
+
+    <div class="product">
+      <img src="Cinderella.jpg" alt="Cinderella Book">
+      <div class="product-name">Cinderella</div>
+      <div class="product-description">
+        A timeless fairy tale classic that brings magic, hope, and elegance to every reader.
+      </div>
+      <div class="product-price">
+        ₹499 <span class="old">₹650</span> <span class="discount">23% off</span>
+      </div>
+      <div class="buttons">
+        <button class="cart-btn" onclick="addToCart('Cinderella', 499)">Add to cart</button>
+        <button class="buy-btn" onclick="buyNow('Cinderella', 499)">Buy Now</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="The Jungle Book.webp" alt="The Jungle Book">
+      <div class="product-name">The Jungle Book</div>
+      <div class="product-description">
+        A legendary adventure of Mowgli's journey through the wild, filled with courage and wonder.
+      </div>
+      <div class="product-price">
+        ₹350 <span class="old">₹500</span> <span class="discount">30% off</span>
+      </div>
+      <div class="buttons">
+        <button class="cart-btn" onclick="addToCart('The Jungle Book', 350)">Add to cart</button>
+        <button class="buy-btn" onclick="buyNow('The Jungle Book', 350)">Buy Now</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function addToCart(productName, productPrice) {
+    let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+    cartItems.push({ name: productName, price: productPrice });
+    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+    alert(productName + ' added to cart!');
+  }
+
+  function buyNow(productName, productPrice) {
+    localStorage.setItem('currentBuy', JSON.stringify({ name: productName, price: productPrice }));
+    alert("You are buying " + productName + " for ₹" + productPrice);
+  }
+</script>
+
+</body>
+</html>

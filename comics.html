@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Comics</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 70px;
+      background: linear-gradient(135deg, #a975f7, #ed7acd, #93e2dc);
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    .subcategory-section h1 {
+      font-size: 32px;
+      color: #333;
+      margin-bottom: 40px;
+    }
+
+    .product-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 150px 200px;
+    }
+
+    .product {
+      border-radius: 30px;
+      padding: 30px;
+      width: 280px;
+      background: #fff;
+      border: 2px solid #664bec;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+    }
+
+    .product:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .product img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin-bottom: 15px;
+    }
+
+    .product-name {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 10px 0 8px;
+    }
+
+    .product-description {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .product-price {
+      font-size: 17px;
+      font-weight: bold;
+      color: #d81d1d;
+    }
+
+    .product-price .old {
+      text-decoration: line-through;
+      color: #777;
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    .product-price .discount {
+      color: green;
+      font-weight: bold;
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-around;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .cart-btn {
+      background-color: aqua;
+      color: black;
+      border: 2px solid #0d0d0d;
+    }
+
+    .cart-btn:hover {
+      background-color: #30de19;
+    }
+
+    .buy-btn {
+      background-color: rgb(243, 68, 97);
+      color:black;
+      border: 2px solid #0d0d0d;
+    }
+
+    .buy-btn:hover {
+      background-color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="subcategory-section">
+    <h1>Comics</h1>
+    <div class="product-gallery">
+      
+      <div class="product">
+        <img src="Spinder-man.jpg" alt="Spider-Man">
+        <div class="product-name">Spider-Man</div>
+        <div class="product-description">
+          Swing into action with this thrilling Spider-Man comic.
+        </div>
+        <div class="product-price">
+          ₹350 <span class="old">₹500</span> <span class="discount">30% off</span>
+        </div>
+        <div class="buttons">
+          <button class="cart-btn" onclick="addToCart('Spider-Man', 350)">Add to cart</button>
+          <button class="buy-btn" onclick="buyNow('Spider-Man', 350)">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product">
+        <img src="avengers.jpeg" alt="Avengers">
+        <div class="product-name">Avengers</div>
+        <div class="product-description">
+          Dive into the epic world of Earth's mightiest heroes with this Avengers comic.
+        </div>
+        <div class="product-price">
+          ₹899 <span class="old">₹1,200</span> <span class="discount">25% off</span>
+        </div>
+        <div class="buttons">
+          <button class="cart-btn" onclick="addToCart('Avengers', 899)">Add to cart</button>
+          <button class="buy-btn" onclick="buyNow('Avengers', 899)">Buy Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function addToCart(productName, productPrice) {
+      let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+      cartItems.push({ name: productName, price: productPrice });
+      localStorage.setItem('cartItems', JSON.stringify(cartItems));
+      alert(productName + ' added to cart!');
+    }
+
+    function buyNow(productName, productPrice) {
+      localStorage.setItem('currentBuy', JSON.stringify({ name: productName, price: productPrice }));
+      alert("You are buying " + productName + " for ₹" + productPrice);
+      // window.location.href = "checkout.html"; // Uncomment if you have a checkout page
+    }
+  </script>
+</body>
+</html>

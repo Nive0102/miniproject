@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Registration Form</title>
+</head>
+<body style="margin:0; padding:0; background:#b2e0e2; font-family:sans-serif;">
+
+  <div style="
+      width: 350px;
+      margin: 80px auto;
+      padding: 25px 30px;
+      background: rgb(153, 237, 243);
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(13, 12, 12, 0.2);
+      border: 2px solid #0d0d0d;">
+      
+    <h2 style="text-align:center; color:#090909;">Register Form</h2>
+
+    <form id="registerForm">
+      <label>User Name</label><br>
+      <input type="text" id="username" required style="
+          width:100%; 
+          padding:8px; 
+          margin:8px 0 15px; 
+          border-radius:10px; 
+          border:1px solid #050505;"><br>
+
+      <label>User Email</label><br>
+      <input type="email" id="email" required style="
+          width:100%; 
+          padding:8px; 
+          margin:8px 0 15px; 
+          border-radius:10px; 
+          border:1px solid #0f0404;"><br>
+
+      <label>User Phone Number</label><br>
+      <input type="tel" id="phone" required style="
+          width:100%; 
+          padding:8px; 
+          margin:8px 0 15px; 
+          border-radius:10px; 
+          border:1px solid #070707;"><br>
+ 
+      <label>User Address</label><br>
+      <input type="text" id="address" required style="
+          width:100%; 
+          padding:8px; 
+          margin:8px 0 15px; 
+          border-radius:10px; 
+          border:1px solid #090909;"><br>
+
+      <label>User Password</label><br>
+      <input type="password" id="password" required style="
+          width:100%; 
+          padding:8px; 
+          margin:8px 0 20px; 
+          border-radius:10px; 
+          border:1px solid #050505;"><br>
+         
+      <input type="submit" value="Register" style="
+          width:100%;
+          padding:10px;
+          background:#591def;
+          color:white;
+          font-size:16px;
+          border:none;
+          border-radius:10px;
+          border:1px solid #050505;"><br>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function(event) {
+      event.preventDefault(); 
+      const username = document.getElementById("username").value;
+      const email = document.getElementById("email").value;
+      const phone = document.getElementById("phone").value;
+      const address = document.getElementById("address").value;
+      const password = document.getElementById("password").value;
+      const userData = {
+        username: username,
+        email: email,
+        phone: phone,
+        address: address,
+        password: password
+      };
+      localStorage.setItem("userData", JSON.stringify(userData));
+
+      alert("Registration successful! Redirecting to login page...");
+      window.location.href = "login_form.html";
+    });
+  </script>
+
+</body>
+</html>

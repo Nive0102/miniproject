@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Laptops</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 70px;
+      background: linear-gradient(135deg, #ef9ebc, #a4c0f8, #80e7de);
+      min-height: 100vh;
+    }
+
+    .subcategory-section h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #333;
+    }
+
+    .product-gallery {
+      display: flex;
+      column-gap: 150px; 
+      row-gap: 200px;    
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .product {
+      border-radius: 30px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      width: 280px;
+      border: 2px solid #664bec;
+      background: #fff;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .product:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .product img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 20px;
+      display: block;
+      margin: 20px auto 0;
+    }
+
+    .product-name {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 10px 0 5px;
+    }
+
+    .product-description {
+      font-size: 14px;
+      color: black;
+      margin-bottom: 10px;
+    }
+
+    .product-price {
+      font-size: 15px;
+      font-weight: bold;
+      color: #d81d1d;
+      margin-top: 5px;
+    }
+
+    .product-price .old {
+      text-decoration: line-through;
+      color: #777;
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    .product-price .discount {
+      color: #008000;
+      font-weight: bold;
+      margin-left: 8px;
+      font-size: 14px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-around;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .cart-btn {
+      background-color: aqua;
+      color: black;
+      border: 2px solid #0d0d0d;
+    }
+
+    .cart-btn:hover {
+      background-color: #30de19;
+    }
+
+    .buy-btn {
+      background-color: rgb(243, 68, 97);
+      color:black;
+      border: 2px solid #0d0d0d;
+    }
+
+    .buy-btn:hover {
+      background-color: red;
+    }
+  </style>
+</head>
+<body>
+
+<div class="subcategory-section">
+  <h2>Laptops</h2>
+  <div class="product-gallery">
+
+    <div class="product">
+      <img src="apple.webp" alt="Apple MacBook Air M2">
+      <div class="product-name">Apple MacBook Air M2</div>
+      <div class="product-description">
+        Ultra-thin laptop with powerful M2 chip, Retina display and all-day battery life.
+      </div>
+      <div class="product-price">
+        ₹95,000 <span class="old">₹1,05,000</span> <span class="discount">10% off</span>
+      </div>
+      <div class="buttons">
+        <button class="cart-btn" onclick="addToCart('Apple MacBook Air M2', 95000)">Add to cart</button>
+        <button class="buy-btn" onclick="buyNow('Apple MacBook Air M2', 95000)">Buy Now</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="lenovo.jpg" alt="Lenovo IdeaPad Slim 5">
+      <div class="product-name">Lenovo IdeaPad Slim 5</div>
+      <div class="product-description">
+        Lightweight 15.6-inch laptop with AMD Ryzen 7, 16GB RAM and premium design.
+      </div>
+      <div class="product-price">
+        ₹62,000 <span class="old">₹70,000</span> <span class="discount">12% off</span>
+      </div>
+      <div class="buttons">
+        <button class="cart-btn" onclick="addToCart('Lenovo IdeaPad Slim 5', 62000)">Add to cart</button>
+        <button class="buy-btn" onclick="buyNow('Lenovo IdeaPad Slim 5', 62000)">Buy Now</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function addToCart(productName, productPrice) {
+    let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+    cartItems.push({ name: productName, price: productPrice });
+    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+    alert(productName + " added to cart!");
+  }
+
+  function buyNow(productName, productPrice) {
+    localStorage.setItem('currentBuy', JSON.stringify({ name: productName, price: productPrice }));
+    alert("You are buying " + productName + " for ₹" + productPrice);
+    // window.location.href = "checkout.html"; // Uncomment if checkout page exists
+  }
+</script>
+</body>
+</html>
